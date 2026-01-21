@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Funded.fun | Claim 5 SOL. Trade Anywhere. Repay When Ready.</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg: #ffffff;
+            --text: #000000;
+            --text-dim: #666666;
+            --accent: #000000;
+            --border: #cccccc;
+            --success: #00aa00;
+            --warning: #ff9800;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'Courier New', monospace;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Header */
+        header {
+            border-bottom: 1px solid var(--border);
+            padding: 1.5rem 0;
+            position: sticky;
+            top: 0;
+            background: var(--bg);
+            z-index: 100;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.25rem;
+            font-weight: bold;
+            color: var(--text);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--text-dim);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--text);
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 1rem 2rem;
+            background: transparent;
+            color: var(--text);
+            border: 1px solid var(--text);
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: 'Courier New', monospace;
+            font-size: 1rem;
+            display: inline-block;
+        }
+
+        .btn:hover {
+            background: var(--text);
+            color: var(--bg);
+        }
+
+        .btn-primary {
+            background: var(--text);
+            color: var(--bg);
+        }
+
+        .btn-primary:hover {
+            background: transparent;
+            color: var(--text);
+        }
+
+        .btn-wallet {
+            padding: 0.75rem 1.5rem;
+            font-size: 0.875rem;
+        }
+
+        .wallet-connected::before {
+            content: "●";
+            color: var(--success);
+            margin-right: 0.5rem;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 6rem 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .status {
+            color: var(--text-dim);
+            font-size: 0.875rem;
+            margin-bottom: 2rem;
+            letter-spacing: 2px;
+        }
+
+        .terminal-prompt {
+            color: var(--text-dim);
+            margin-bottom: 1rem;
+        }
+
+        .cursor {
+            display: inline-block;
+            width: 10px;
+            height: 20px;
+            background: var(--text);
+            animation: blink 1s infinite;
+            margin-left: 4px;
+        }
+
+        @keyframes blink {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0; }
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            margin-bottom: 2rem;
+            line-height: 1.2;
+        }
+
+        .hero-description {
+            font-size: 1.25rem;
+            color: var(--text-dim);
+            max-width: 800px;
+            margin-bottom: 3rem;
+            border-left: 2px solid var(--border);
+            padding-left: 1.5rem;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        /* Claim Section */
+        .claim-section {
+            padding: 6rem 0;
+            border-bottom: 1px solid var(--border);
+            background: #fafafa;
+        }
+
+        .section-label {
+            color: var(--text-dim);
+            font-size: 0.875rem;
+            margin-bottom: 3rem;
+            letter-spacing: 2px;
+        }
+
+        .protocol-title {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .protocol-subtitle {
+            color: var(--text-dim);
+            font-size: 1.125rem;
+            margin-bottom: 4rem;
+        }
+
+        .claim-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+        }
+
+        .claim-card {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            padding: 3rem;
+            text-align: center;
+        }
+
+        .claim-icon {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .claim-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .balance-display {
+            font-size: 4rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+
+        .balance-currency {
+            font-size: 2rem;
+            color: var(--text-dim);
+            margin-left: 0.5rem;
+        }
+
+        .claim-status {
+            color: var(--text-dim);
+            margin-bottom: 2rem;
+            font-size: 0.875rem;
+        }
+
+        .btn-claim {
+            width: 100%;
+            padding: 1.5rem;
+            font-size: 1.25rem;
+            margin-bottom: 2rem;
+        }
+
+        .claim-details {
+            border-top: 1px solid var(--border);
+            padding-top: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.75rem 0;
+            font-size: 0.875rem;
+        }
+
+        .detail-row span:first-child {
+            color: var(--text-dim);
+        }
+
+        /* Info Card */
+        .info-card {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            padding: 3rem;
+        }
+
+        .info-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .feature-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .feature-item {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .check {
+            color: var(--success);
+            font-size: 1.25rem;
+            flex-shrink: 0;
+        }
+
+        .feature-item strong {
+            display: block;
+            margin-bottom: 0.25rem;
+        }
+
+        .feature-item p {
+            color: var(--text-dim);
+            font-size: 0.875rem;
+        }
+
+        .restriction-notice {
+            background: #fff3cd;
+            border: 1px solid #ffc107;
+            padding: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .restriction-notice h4 {
+            margin-bottom: 0.75rem;
+            color: #856404;
+        }
+
+        .restriction-notice p {
+            font-size: 0.875rem;
+            color: #856404;
+        }
+
+        /* Protocol Section */
+        .protocol {
+            padding: 6rem 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .steps {
+            display: grid;
+            gap: 3rem;
+        }
+
+        .step {
+            border-left: 2px solid var(--border);
+            padding-left: 2rem;
+            position: relative;
+        }
+
+        .step-number {
+            position: absolute;
+            left: -2.5rem;
+            top: 0;
+            background: var(--bg);
+            padding-right: 0.5rem;
+            color: var(--text-dim);
+            font-size: 0.875rem;
+        }
+
+        .step h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .step p {
+            color: var(--text-dim);
+            margin-bottom: 1rem;
+        }
+
+        .code-block {
+            background: #f5f5f5;
+            border: 1px solid var(--border);
+            padding: 1rem;
+            font-size: 0.875rem;
+            color: #008000;
+            margin-top: 1rem;
+        }
+
+        /* Why Section */
+        .why {
+            padding: 6rem 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .why h3 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .why-quote {
+            font-size: 1.25rem;
+            color: var(--text-dim);
+            max-width: 800px;
+            margin: 2rem 0;
+            line-height: 1.8;
+        }
+
+        /* Footer */
+        footer {
+            padding: 3rem 0;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-section h4 {
+            margin-bottom: 1rem;
+            font-size: 1rem;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section a {
+            color: var(--text-dim);
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.5rem;
+            transition: color 0.2s;
+        }
+
+        .footer-section a:hover {
+            color: var(--text);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid var(--border);
+            padding-top: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: var(--text-dim);
+            font-size: 0.875rem;
+        }
+
+        .terminal-end {
+            color: var(--text-dim);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+
+            .hero-description {
+                font-size: 1rem;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+            }
+
+            .nav-links {
+                gap: 1rem;
+                font-size: 0.875rem;
+            }
+
+            .claim-container {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .balance-display {
+                font-size: 3rem;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav>
+                <a href="/" class="logo">FUNDED.FUN</a>
+                <ul class="nav-links">
+                    <li><a href="#claim">claim</a></li>
+                    <li><a href="#protocol">protocol</a></li>
+                    <li><a href="#community">community</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="container">
+                <div class="status">PROTOCOL_STATUS: ACTIVE</div>
+                <div class="terminal-prompt">user@funded:~$</div>
+                <h1><span class="cursor"></span></h1>
+                <div class="hero-description">
+                    > The first platform where you claim a pre-funded wallet with 5 SOL already in it—completely free. Trade on Raydium, Jupiter, and Pump.fun without buying SOL. Send the 5 SOL starter fee back to unlock transfers. This is how we bring retail to DeFi.
+                </div>
+                <div class="cta-buttons">
+                    <a href="#claim" class="btn btn-primary">./claim_wallet.sh</a>
+                    <a href="#protocol" class="btn">cat README.md</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="claim-section" id="claim">
+            <div class="container">
+                <div class="section-label">// CLAIM YOUR FUNDED WALLET</div>
+                <h2 class="protocol-title">Get A Wallet With 5 SOL</h2>
+                <p class="protocol-subtitle">Claim a pre-funded wallet with 5 SOL already loaded. No deposits. No buying SOL. Just start trading immediately.</p>
+
+                <div class="claim-container">
+                    <div class="claim-card">
+                        <div class="claim-icon">💰</div>
+                        <h3>Your Funded Wallet</h3>
+                        <div class="balance-display">
+                            <span class="balance-amount" id="claimBalance">5.0</span>
+                            <span class="balance-currency">SOL</span>
+                        </div>
+                        <div class="claim-status" id="claimStatus">
+                            Claim your wallet to start
+                        </div>
+                        <button class="btn btn-primary btn-claim" id="claimBtn">
+                            Claim Wallet
+                        </button>
+                        <div class="claim-details">
+                            <div class="detail-row">
+                                <span>Wallet Balance:</span>
+                                <span>5.0 SOL</span>
+                            </div>
+                            <div class="detail-row">
+                                <span>Starter Fee:</span>
+                                <span>5.0 SOL</span>
+                            </div>
+                            <div class="detail-row">
+                                <span>Trading Fee:</span>
+                                <span>0%</span>
+                            </div>
+                            <div class="detail-row">
+                                <span>Status:</span>
+                                <span id="statusText">Not Claimed</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="info-card">
+                        <h3>What You Can Do</h3>
+                        <div class="feature-list">
+                            <div class="feature-item">
+                                <span class="check">✓</span>
+                                <div>
+                                    <strong>Trade on Major DEXs</strong>
+                                    <p>Access Raydium, Jupiter, Pump.fun, Meteora, and all major Solana platforms</p>
+                                </div>
+                            </div>
+                            <div class="feature-item">
+                                <span class="check">✓</span>
+                                <div>
+                                    <strong>Buy Any Token</strong>
+                                    <p>Trade memecoins, blue chips, new launches—complete freedom</p>
+                                </div>
+                            </div>
+                            <div class="feature-item">
+                                <span class="check">✓</span>
+                                <div>
+                                    <strong>Zero Trading Fees</strong>
+                                    <p>We don't charge anything beyond standard DEX fees</p>
+                                </div>
+                            </div>
+                            <div class="feature-item">
+                                <span class="check">✓</span>
+                                <div>
+                                    <strong>Keep 100% of Profits</strong>
+                                    <p>All gains above the 5 SOL loan are yours to keep</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="restriction-notice">
+                            <h4>⚠ Important</h4>
+                            <p>You cannot transfer or send any funds OUT of the wallet until you send the 5 SOL starter fee back to the protocol wallet (2baXDGwe7xkPuSQcySfe4bKbA6xQyHHxKZmqN6j8cwfk). Trade freely, grow your balance, and once you send the fee back, you unlock full control to transfer funds anywhere.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="protocol" id="protocol">
+            <div class="container">
+                <div class="section-label">// CORE PROTOCOL</div>
+                <h2 class="protocol-title">How It Works</h2>
+                <p class="protocol-subtitle">A revolutionary system that removes the capital barrier to crypto trading</p>
+
+                <div class="steps">
+                    <div class="step">
+                        <span class="step-number">[01]</span>
+                        <h3>wallet.claim()</h3>
+                        <p>Claim a pre-funded wallet with 5 SOL already loaded—private key delivered instantly</p>
+                        <div class="code-block">wallet = createFunded(5.0 SOL)</div>
+                    </div>
+
+                    <div class="step">
+                        <span class="step-number">[02]</span>
+                        <h3>import.wallet()</h3>
+                        <p>Import your funded wallet into Phantom or Solflare using the private key</p>
+                        <div class="code-block">phantom.import(privateKey)</div>
+                    </div>
+
+                    <div class="step">
+                        <span class="step-number">[03]</span>
+                        <h3>trade.anywhere()</h3>
+                        <p>Trade freely on Raydium, Jupiter, Pump.fun, and all major Solana DEXs</p>
+                        <div class="code-block">swap(tokenA, tokenB, amount)</div>
+                    </div>
+
+                    <div class="step">
+                        <span class="step-number">[04]</span>
+                        <h3>profits.grow()</h3>
+                        <p>Keep 100% of your trading gains—we take zero fees or commissions</p>
+                        <div class="code-block">if (balance > 5.0) { profit = balance - 5.0 }</div>
+                    </div>
+
+                    <div class="step">
+                        <span class="step-number">[05]</span>
+                        <h3>fee.send()</h3>
+                        <p>Send 5 SOL to 2baXDGwe7xkPuSQcySfe4bKbA6xQyHHxKZmqN6j8cwfk to pay the starter fee</p>
+                        <div class="code-block">transfer(protocol, 5.0 SOL) → unlocked = true</div>
+                    </div>
+
+                    <div class="step">
+                        <span class="step-number">[06]</span>
+                        <h3>funds.transfer()</h3>
+                        <p>Transfer all your profits anywhere—complete freedom unlocked</p>
+                        <div class="code-block">transfer(anyWallet, balance)</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="why">
+            <div class="container">
+                <h3>&gt; Why is this powerful?</h3>
+                <p class="why-quote">
+                    "I got a wallet with 5 SOL for free" is a sentence that changes everything for retail. No buying SOL on exchanges. No minimum deposits. No barriers. You literally get a funded wallet and start trading. This isn't just a platform—it's the gateway that brings the next million traders to DeFi.
+                </p>
+                <a href="#" class="btn">read_manifesto.md</a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <a href="/" class="logo">FUNDED.FUN</a>
+                    <p style="color: var(--text-dim); margin-top: 1rem;">The first platform where you claim a funded wallet. A financial experiment in democratizing crypto access.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Protocol</h4>
+                    <ul>
+                        <li><a href="#claim">claim wallet</a></li>
+                        <li><a href="#protocol">how it works</a></li>
+                        <li><a href="#">documentation</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Community</h4>
+                    <ul>
+                        <li><a href="#">twitter</a></li>
+                        <li><a href="#">discord</a></li>
+                        <li><a href="#">telegram</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>© 2025 Funded.fun Protocol. Built for retail traders.</span>
+                <span class="terminal-end">user@funded:~$ echo "Trade without limits"</span>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Wallet Generation and Claiming
+        let hasClaimed = false;
+        let fundedWallet = null;
+
+        const claimBtn = document.getElementById('claimBtn');
+        const claimStatus = document.getElementById('claimStatus');
+        const claimBalance = document.getElementById('claimBalance');
+        const statusText = document.getElementById('statusText');
+
+        // Claim Wallet
+        claimBtn.addEventListener('click', async () => {
+            if (hasClaimed) {
+                alert('You have already claimed your wallet!');
+                return;
+            }
+
+            claimBtn.textContent = 'Generating Wallet...';
+            claimBtn.disabled = true;
+
+            try {
+                // Simulate wallet generation
+                await new Promise(resolve => setTimeout(resolve, 2000));
+
+                // Generate fake wallet details for demo
+                const publicKey = 'Demo' + Math.random().toString(36).substring(2, 15);
+                const privateKey = 'Demo-Private-Key-' + Math.random().toString(36).substring(2, 20);
+
+                hasClaimed = true;
+                fundedWallet = { publicKey, privateKey };
+
+                claimStatus.textContent = 'Wallet claimed! Import to start trading';
+                statusText.textContent = 'Active - Fee Not Paid';
+                claimBtn.textContent = 'Claimed ✓';
+
+                alert(`Success! Your funded wallet is ready.
+
+Public Key: ${publicKey}
+Private Key: ${privateKey}
+
+IMPORTANT:
+1. Save your private key securely
+2. Import this wallet into Phantom or Solflare
+3. The wallet has 5 SOL ready to trade
+4. Trade on any Solana DEX
+5. You CANNOT transfer funds OUT until you send 5 SOL to:
+   2baXDGwe7xkPuSQcySfe4bKbA6xQyHHxKZmqN6j8cwfk
+
+Once you send the 5 SOL starter fee, all transfer restrictions are removed!`);
+
+            } catch (err) {
+                console.error('Claim failed:', err);
+                alert('Failed to generate wallet. Please try again.');
+                claimBtn.textContent = 'Claim Wallet';
+                claimBtn.disabled = false;
+            }
+        });
+
+        // Typing animation for hero title
+        const title = "Claim 5 SOL.\nTrade Anywhere.\nRepay When Ready.";
+        const h1 = document.querySelector('h1');
+        let i = 0;
+
+        function typeWriter() {
+            if (i < title.length) {
+                if (title.charAt(i) === '\n') {
+                    h1.innerHTML = h1.innerHTML.replace('<span class="cursor"></span>', '') + '<br><span class="cursor"></span>';
+                } else {
+                    h1.innerHTML = h1.innerHTML.replace('<span class="cursor"></span>', '') + title.charAt(i) + '<span class="cursor"></span>';
+                }
+                i++;
+                setTimeout(typeWriter, 50);
+            }
+        }
+
+        typeWriter();
+    </script>
+</body>
+</html>
